@@ -1,0 +1,102 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
+import './Auth.css';
+
+function SignUp() {
+    const [email, setEmail] = useState('');
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        // Mock — no real auth
+        alert(`Sign up attempted with: ${email}`);
+    };
+
+    return (
+        <div className="auth-page">
+            {/* Minimal auth header */}
+            <div className="auth-header">
+                <Link to="/">
+                    <svg viewBox="0 0 48 48" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M24,36c-6.63,0-12-5.37-12-12s5.37-12,12-12c5.94,0,10.87,4.33,11.82,10h12.09C46.89,9.68,36.58,0,24,0 C10.75,0,0,10.75,0,24s10.75,24,24,24c12.58,0,22.89-9.68,23.91-22H35.82C34.87,31.67,29.94,36,24,36z" fill="#FFFFFF" />
+                    </svg>
+                </Link>
+            </div>
+
+            <div className="auth-body">
+                <form className="auth-card" onSubmit={handleSubmit}>
+                    {/* Title */}
+                    <div>
+                        <h1 className="auth-title">Create your account</h1>
+                        <p className="auth-subtitle">Access all that Coinbase has to offer with a single account.</p>
+                    </div>
+
+                    {/* Email field */}
+                    <div className="auth-field">
+                        <label className="auth-label" htmlFor="signup-email">Email</label>
+                        <input
+                            className="auth-input"
+                            id="signup-email"
+                            type="email"
+                            placeholder="Your email address"
+                            autoComplete="username"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
+                        />
+                    </div>
+
+                    {/* Continue */}
+                    <button
+                        className="auth-btn-primary"
+                        type="submit"
+                        disabled={!email.trim()}
+                    >
+                        Continue
+                    </button>
+
+                    {/* Divider */}
+                    <div className="auth-divider">
+                        <div className="auth-divider-line" />
+                        <span className="auth-divider-text">or</span>
+                        <div className="auth-divider-line" />
+                    </div>
+
+                    {/* OAuth */}
+                    <div className="auth-oauth">
+                        <button type="button" className="auth-btn-secondary">
+                            <svg width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path fillRule="evenodd" clipRule="evenodd" d="M16.18 8.577c0-.567-.051-1.113-.146-1.636H8.5v3.094h4.306c-.186 1-.75 1.847-1.596 2.414v1.964h2.585c1.513-1.393 2.385-3.444 2.385-5.836z" fill="currentColor" />
+                                <path fillRule="evenodd" clipRule="evenodd" d="M8.5 16.395c2.16 0 3.971-.716 5.295-1.938l-2.586-2.008c-.716.48-1.632.764-2.709.764-2.083 0-3.847-1.407-4.476-3.298H1.351v2.073c1.316 2.614 4.022 4.407 7.149 4.407z" fill="currentColor" />
+                                <path fillRule="evenodd" clipRule="evenodd" d="M4.024 9.915A4.965 4.965 0 013.773 8.395c0-.527.091-1.04.251-1.52V4.802H1.351A8.383 8.383 0 00.5 8.395c0 1.291.309 2.513.851 3.593l2.673-2.073z" fill="currentColor" />
+                                <path fillRule="evenodd" clipRule="evenodd" d="M8.5 3.577c1.175 0 2.23.404 3.058 1.196l2.295-2.294C12.467 1.188 10.656.395 8.5.395c-3.127 0-5.833 1.793-7.149 4.407l2.673 2.073C4.653 4.984 6.417 3.577 8.5 3.577z" fill="currentColor" />
+                            </svg>
+                            Sign up with Google
+                        </button>
+
+                        <button type="button" className="auth-btn-secondary">
+                            <svg width="16" height="17" viewBox="0 0 16 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14.187 13.178c-.232.535-.507 1.028-.825 1.482-.433.618-.788 1.046-1.062 1.284-.424.39-.878.59-1.365.601-.349 0-.77-.1-1.26-.301-.492-.2-.944-.3-1.357-.3-.433 0-.898.1-1.396.3-.5.202-.901.307-1.208.318-.467.02-.932-.186-1.396-.617-.296-.259-.667-.702-1.111-1.33-.476-.67-.868-1.447-1.174-2.333-.329-.957-.494-1.883-.494-2.78 0-1.028.222-1.914.667-2.657.35-.596.815-1.067 1.397-1.412.582-.346 1.211-.522 1.888-.533.37 0 .856.115 1.46.34.602.226.989.34 1.158.34.127 0 .557-.135 1.285-.401.689-.248 1.27-.35 1.746-.311 1.29.104 2.26.613 2.904 1.529-1.154.699-1.725 1.678-1.714 2.934.011.978.366 1.793 1.063 2.44.316.3.669.532 1.062.697-.085.247-.175.484-.271.711zM11.228 1.535c0 .767-.28 1.483-.839 2.146-.673.788-1.488 1.243-2.372 1.171a2.387 2.387 0 01-.018-.29c0-.737.321-1.525.889-2.17.284-.326.645-.597 1.084-.813.436-.213.85-.331 1.238-.352.012.103.018.206.018.308z" fill="currentColor" />
+                            </svg>
+                            Sign up with Apple
+                        </button>
+                    </div>
+
+                    {/* Switch to sign in */}
+                    <p className="auth-switch">
+                        Already have an account?{' '}
+                        <Link to="/signin">Sign in</Link>
+                    </p>
+
+                    {/* Legal */}
+                    <p className="auth-legal">
+                        By creating an account you certify that you are over the age of 18 and agree to our{' '}
+                        <a href="#" target="_blank" rel="noopener noreferrer">Privacy Policy</a> and{' '}
+                        <a href="#" target="_blank" rel="noopener noreferrer">Cookie Policy</a>.
+                    </p>
+                </form>
+            </div>
+        </div>
+    );
+}
+
+export default SignUp;
