@@ -21,6 +21,10 @@ const userSchema = new mongoose.Schema({
     minlength: 6,
     select: false, // Don't return password by default
   },
+  balance: {
+    type: Number,
+    default: 1000.00, // Give new users some demo money
+  },
 }, { timestamps: true });
 
 // Hash password before saving

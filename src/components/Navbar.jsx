@@ -17,21 +17,21 @@ const navDropdowns = {
         columns: [
             {
                 items: [
-                    { icon: '◎', name: 'Buy and sell', desc: 'Buy, sell, and use crypto' },
-                    { icon: '■', name: 'Base App', desc: 'Post, earn, trade, and chat, all in one place' },
-                    { icon: '◈', name: 'Coinbase One', desc: 'Get zero trading fees and more' },
-                    { icon: '◉', name: 'Private Client', desc: 'For trusts, family offices, UHNWIs' },
-                    { icon: '⌁', name: 'Onchain', desc: 'Dive into the world of onchain apps' },
-                    { icon: '◉', name: 'Learn', desc: 'Crypto tips and guides' },
+                    { icon: '◎', name: 'Buy and sell', desc: 'Buy, sell, and use crypto', path: '/' },
+                    { icon: '■', name: 'Base App', desc: 'Post, earn, trade, and chat, all in one place', path: '/' },
+                    { icon: '◈', name: 'Coinbase One', desc: 'Get zero trading fees and more', path: '/' },
+                    { icon: '◉', name: 'Private Client', desc: 'For trusts, family offices, UHNWIs', path: '/' },
+                    { icon: '⌁', name: 'Onchain', desc: 'Dive into the world of onchain apps', path: '/' },
+                    { icon: '◉', name: 'Learn', desc: 'Crypto tips and guides', path: '/' },
                 ],
             },
             {
                 items: [
-                    { icon: '⊞', name: 'Advanced', desc: 'Professional-grade trading tools' },
-                    { icon: '%', name: 'Earn', desc: 'Stake your crypto and earn rewards' },
-                    { icon: '⊛', name: 'Coinbase Wealth', desc: 'Institutional-grade services for UHNW' },
-                    { icon: '▣', name: 'Credit Card', desc: 'Earn up to 4% bitcoin back' },
-                    { icon: '▤', name: 'Debit Card', desc: 'Spend crypto, get crypto back' },
+                    { icon: '⊞', name: 'Advanced', desc: 'Professional-grade trading tools', path: '/' },
+                    { icon: '%', name: 'Earn', desc: 'Stake your crypto and earn rewards', path: '/' },
+                    { icon: '⊛', name: 'Coinbase Wealth', desc: 'Institutional-grade services for UHNW', path: '/' },
+                    { icon: '▣', name: 'Credit Card', desc: 'Earn up to 4% bitcoin back', path: '/' },
+                    { icon: '▤', name: 'Debit Card', desc: 'Spend crypto, get crypto back', path: '/' },
                 ],
             },
         ],
@@ -45,14 +45,14 @@ const navDropdowns = {
         columns: [
             {
                 items: [
-                    { icon: '⌂', name: 'Business', desc: 'Crypto trading and payments for startups and SMBs' },
-                    { icon: '⊞', name: 'Asset Listings', desc: 'List your asset on Coinbase' },
+                    { icon: '⌂', name: 'Business', desc: 'Crypto trading and payments for startups and SMBs', path: '/' },
+                    { icon: '⊞', name: 'Asset Listings', desc: 'List your asset on NexusCoin', path: '/add-crypto' },
                 ],
             },
             {
                 items: [
-                    { icon: '▤', name: 'Payments', desc: 'The stablecoin payments stack for commerce platforms' },
-                    { icon: '↻', name: 'Token Manager', desc: 'The platform for token distributions, vesting, and lockups' },
+                    { icon: '▤', name: 'Payments', desc: 'The stablecoin payments stack for commerce platforms', path: '/' },
+                    { icon: '↻', name: 'Token Manager', desc: 'The platform for token distributions, vesting, and lockups', path: '/' },
                 ],
             },
         ],
@@ -67,19 +67,19 @@ const navDropdowns = {
             {
                 title: 'Prime',
                 items: [
-                    { icon: '◎', name: 'Trading and Financing', desc: 'Professional prime brokerage services' },
-                    { icon: '◈', name: 'Custody', desc: 'Securely store all your digital assets' },
-                    { icon: '%', name: 'Staking', desc: 'Explore staking across our products' },
-                    { icon: '⊡', name: 'Onchain Wallet', desc: 'Institutional-grade wallet to get onchain' },
+                    { icon: '◎', name: 'Trading and Financing', desc: 'Professional prime brokerage services', path: '/' },
+                    { icon: '◈', name: 'Custody', desc: 'Securely store all your digital assets', path: '/' },
+                    { icon: '%', name: 'Staking', desc: 'Explore staking across our products', path: '/' },
+                    { icon: '⊡', name: 'Onchain Wallet', desc: 'Institutional-grade wallet to get onchain', path: '/' },
                 ],
             },
             {
                 title: 'Markets',
                 items: [
-                    { icon: '⊞', name: 'Exchange', desc: 'Spot markets for high-frequency trading' },
-                    { icon: '⊛', name: 'International Exchange', desc: 'Access perpetual futures markets' },
-                    { icon: '⊠', name: 'Derivatives Exchange', desc: 'Trade an accessible futures market' },
-                    { icon: '◉', name: 'Verified Pools', desc: 'Transparent, verified liquidity pools' },
+                    { icon: '⊞', name: 'Exchange', desc: 'Spot markets for high-frequency trading', path: '/' },
+                    { icon: '⊛', name: 'International Exchange', desc: 'Access perpetual futures markets', path: '/' },
+                    { icon: '⊠', name: 'Derivatives Exchange', desc: 'Trade an accessible futures market', path: '/' },
+                    { icon: '◉', name: 'Verified Pools', desc: 'Transparent, verified liquidity pools', path: '/' },
                 ],
             },
         ],
@@ -94,18 +94,18 @@ const navDropdowns = {
             {
                 title: 'Coinbase Developer Platform',
                 items: [
-                    { icon: '◎', name: 'Payments', desc: 'Fast and global stablecoin payments with a single integration' },
-                    { icon: '⌁', name: 'Trading', desc: 'Launch crypto trading and custody for your users' },
-                    { icon: '⌂', name: 'Wallets', desc: 'Deploy customizable and scalable wallets for your business' },
-                    { icon: '⊛', name: 'Stablecoins', desc: 'Access USDC and Coinbase Custom Stablecoins' },
+                    { icon: '◎', name: 'Payments', desc: 'Fast and global stablecoin payments with a single integration', path: '/' },
+                    { icon: '⌁', name: 'Trading', desc: 'Launch crypto trading and custody for your users', path: '/' },
+                    { icon: '⌂', name: 'Wallets', desc: 'Deploy customizable and scalable wallets for your business', path: '/' },
+                    { icon: '⊛', name: 'Stablecoins', desc: 'Access USDC and Coinbase Custom Stablecoins', path: '/' },
                 ],
             },
             {
                 title: 'Solutions for any company',
                 items: [
-                    { icon: '⊞', name: 'Banks & Brokerages', desc: 'Secure, regulated offerings for retail, private banking, & institutional clients' },
-                    { icon: '▤', name: 'Payment Firms', desc: 'Near-instant, low-cost, global payment rails for modern providers' },
-                    { icon: '◉', name: 'Startups', desc: "Launch your business with the world's leader in crypto" },
+                    { icon: '⊞', name: 'Banks & Brokerages', desc: 'Secure, regulated offerings for retail, private banking, & institutional clients', path: '/' },
+                    { icon: '▤', name: 'Payment Firms', desc: 'Near-instant, low-cost, global payment rails for modern providers', path: '/' },
+                    { icon: '◉', name: 'Startups', desc: "Launch your business with the world's leader in crypto", path: '/' },
                 ],
             },
         ],
@@ -119,16 +119,16 @@ const navDropdowns = {
         columns: [
             {
                 items: [
-                    { icon: 'ⓘ', name: 'About', desc: 'Powering the crypto economy' },
-                    { icon: '⊡', name: 'Affiliates', desc: 'Help introduce the world to crypto' },
-                    { icon: '▤', name: 'Blog', desc: 'Read the latest from Coinbase' },
+                    { icon: 'ⓘ', name: 'About', desc: 'Powering the crypto economy', path: '/' },
+                    { icon: '⊡', name: 'Affiliates', desc: 'Help introduce the world to crypto', path: '/' },
+                    { icon: '▤', name: 'Blog', desc: 'Read the latest from Coinbase', path: '/' },
                 ],
             },
             {
                 items: [
-                    { icon: '⌂', name: 'Careers', desc: 'Work with us' },
-                    { icon: '▣', name: 'Support', desc: 'Find answers to your questions' },
-                    { icon: '◈', name: 'Security', desc: 'The most trusted & secure' },
+                    { icon: '⌂', name: 'Careers', desc: 'Work with us', path: '/' },
+                    { icon: '▣', name: 'Support', desc: 'Find answers to your questions', path: '/' },
+                    { icon: '◈', name: 'Security', desc: 'The most trusted & secure', path: '/' },
                 ],
             },
         ],
@@ -213,13 +213,13 @@ export default function Navbar() {
                                                         </div>
                                                     )}
                                                     {col.items.map((item) => (
-                                                        <a href="#" className="dropdown-link" key={item.name}>
+                                                        <Link to={item.path || "#"} className="dropdown-link" key={item.name} onClick={() => setOpenMenu(null)}>
                                                             <div className="dropdown-link-icon">{item.icon}</div>
                                                             <div className="dropdown-link-text">
                                                                 <span className="dropdown-link-name">{item.name}</span>
                                                                 <span className="dropdown-link-desc">{item.desc}</span>
                                                             </div>
-                                                        </a>
+                                                        </Link>
                                                     ))}
                                                 </div>
                                             ))}

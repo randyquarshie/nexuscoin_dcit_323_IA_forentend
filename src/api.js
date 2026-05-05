@@ -45,6 +45,14 @@ export const authAPI = {
     }),
 
   getProfile: () => apiCall("/auth/profile"),
+  deposit: (amount) => apiCall("/auth/deposit", {
+    method: "POST",
+    body: JSON.stringify({ amount }),
+  }),
+  withdraw: (amount) => apiCall("/auth/withdraw", {
+    method: "POST",
+    body: JSON.stringify({ amount }),
+  }),
 };
 
 // Cryptocurrency API calls

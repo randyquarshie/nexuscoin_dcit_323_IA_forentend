@@ -34,6 +34,19 @@ input { font-family: inherit; border: none; outline: none; }
   --radius-xl: 24px;
   --radius-pill: 100px;
   --shadow: 0 8px 24px rgba(0,0,0,0.08);
+
+  /* Professional Blue & White Theme */
+  --card: #ffffff;
+  --primary: #0052ff;
+  --secondary: #f0f3ff;
+  --background: #ffffff;
+  --foreground: #0a0b0d;
+  --accent: #f7f8fa;
+  --muted: #f4f7f9;
+  --muted-foreground: #5b616e;
+  --border: #eceff1;
+  --primary-foreground: #ffffff;
+  --destructive: #cf202f;
 }
 
 /* ========== UTILITIES ========== */

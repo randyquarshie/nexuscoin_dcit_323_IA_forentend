@@ -40,7 +40,7 @@ function SignUp() {
                 setSuccessMessage('Registration successful! Redirecting to home...');
                 
                 setTimeout(() => {
-                    navigate('/');
+                    navigate('/profile');
                 }, 1500);
             }
         } catch (err) {
@@ -67,6 +67,18 @@ function SignUp() {
                     <div>
                         <h1 className="auth-title">Create your NexusCoin account</h1>
                         <p className="auth-subtitle">Join the future of crypto trading with a single account.</p>
+                        <p style={{ 
+                            fontSize: '13px', 
+                            color: '#d93025', 
+                            fontWeight: '600', 
+                            marginTop: '8px', 
+                            textAlign: 'center',
+                            backgroundColor: '#fce8e6',
+                            padding: '8px',
+                            borderRadius: '4px'
+                        }}>
+                            🔒 Demo app – do not use your real password
+                        </p>
                     </div>
 
                     {/* Error message */}

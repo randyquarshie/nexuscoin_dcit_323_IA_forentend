@@ -34,7 +34,7 @@ function SignIn() {
                 setSuccessMessage('Login successful! Redirecting to home...');
                 
                 setTimeout(() => {
-                    navigate('/');
+                    navigate('/profile');
                 }, 1500);
             }
         } catch (err) {
@@ -61,6 +61,18 @@ function SignIn() {
                     <div>
                         <h1 className="auth-title">Sign in to NexusCoin</h1>
                         <p className="auth-subtitle">Not your device? Use a private or incognito window to sign in.</p>
+                        <p style={{ 
+                            fontSize: '13px', 
+                            color: '#d93025', 
+                            fontWeight: '600', 
+                            marginTop: '8px', 
+                            textAlign: 'center',
+                            backgroundColor: '#fce8e6',
+                            padding: '8px',
+                            borderRadius: '4px'
+                        }}>
+                            🔒 Demo app – do not use your real password
+                        </p>
                     </div>
 
                     {/* Error message */}

@@ -141,6 +141,7 @@ exports.getProfile = async (req, res) => {
         id: user._id,
         name: user.name,
         email: user.email,
+        balance: user.balance,
         createdAt: user.createdAt,
       },
     });
@@ -159,5 +160,55 @@ exports.logout = (req, res) => {
   res.json({
     success: true,
     message: "Logged out successfully",
-  });
+  });// @desc    Deposit funds (Demo Only)
+// @route   POST /api/auth/deposit
+// @access  Private
+exports.deposit = async (req, res) => {
+  try {
+    const { amount } = req.body;
+    if (!amount || amount <= 0) {
+      return res.status(400).json({ success: false, message: "Please provide a valid amount" });
+    }
+
+    const user = await User.findById(req.user.id);
+    user.balance += Number(amount);
+    await user.save();
+
+    res.status(200).json({ 
+      success: true, 
+      message: `Successfully deposited $${amount}`,
+      balance: user.balance 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
+
+// @desc    Withdraw funds (Demo Only)
+// @route   POST /api/auth/withdraw
+// @access  Private
+exports.withdraw = async (req, res) => {
+  try {
+    const { amount } = req.body;
+    if (!amount || amount <= 0) {
+      return res.status(400).json({ success: false, message: "Please provide a valid amount" });
+    }
+
+    const user = await User.findById(req.user.id);
+    if (user.balance < amount) {
+      return res.status(400).json({ success: false, message: "Insufficient funds" });
+    }
+
+    user.balance -= Number(amount);
+    await user.save();
+
+    res.status(200).json({ 
+      success: true, 
+      message: `Successfully withdrew $${amount}`,
+      balance: user.balance 
+    });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+};
 };

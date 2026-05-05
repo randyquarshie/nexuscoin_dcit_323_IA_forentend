@@ -10,5 +10,7 @@ router.post("/logout", authController.logout);
 
 // Protected routes
 router.get("/profile", protectRoute, authController.getProfile);
+router.post("/deposit", protectRoute, authController.deposit);
+router.post("/withdraw", protectRoute, authController.withdraw);
 
 module.exports = router;
