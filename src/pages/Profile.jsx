@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authAPI, tokenAPI } from '../api';
+import { authAPI } from '../api';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './Home.css'; 
@@ -14,10 +14,6 @@ function Profile() {
     useEffect(() => {
         const fetchProfile = async () => {
             try {
-                if (!tokenAPI.isAuthenticated()) {
-                    navigate('/signin');
-                    return;
-                }
                 const response = await authAPI.getProfile();
                 if (response.success) {
                     setUser(response.user);
@@ -27,7 +23,6 @@ function Profile() {
             } catch (err) {
                 setError(err.message || 'Failed to load profile');
                 if (err.message.includes('Unauthorized') || err.message.includes('token')) {
-                    tokenAPI.removeToken();
                     navigate('/signin');
                 }
             } finally {
@@ -40,7 +35,6 @@ function Profile() {
     const handleLogout = async () => {
         try {
             await authAPI.logout();
-            tokenAPI.removeToken();
             navigate('/signin');
         } catch (err) {
             console.error('Logout failed:', err);

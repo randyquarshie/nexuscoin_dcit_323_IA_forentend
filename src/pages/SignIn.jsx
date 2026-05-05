@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { authAPI, tokenAPI } from '../api';
-import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
+import { authAPI } from '../api';
+import coinbaseLogo from '../assets/coinnexus-logo.svg';
 import './Auth.css';
 
 function SignIn() {
@@ -29,8 +29,6 @@ function SignIn() {
             const response = await authAPI.login(email, password);
             
             if (response.success) {
-                // Save token
-                tokenAPI.setToken(response.token);
                 setSuccessMessage('Login successful! Redirecting to home...');
                 
                 setTimeout(() => {
@@ -49,9 +47,7 @@ function SignIn() {
             {/* Minimal auth header */}
             <div className="auth-header">
                 <Link to="/">
-                    <svg viewBox="0 0 48 48" width="32" height="32" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M24,36c-6.63,0-12-5.37-12-12s5.37-12,12-12c5.94,0,10.87,4.33,11.82,10h12.09C46.89,9.68,36.58,0,24,0 C10.75,0,0,10.75,0,24s10.75,24,24,24c12.58,0,22.89-9.68,23.91-22H35.82C34.87,31.67,29.94,36,24,36z" fill="#FFFFFF" />
-                    </svg>
+                    <img src={coinbaseLogo} alt="NexusCoin" width="32" height="32" />
                 </Link>
             </div>
 

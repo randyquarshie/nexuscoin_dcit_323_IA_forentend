@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { tokenAPI, authAPI } from '../api';
-import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
+import { authAPI } from '../api';
+import coinbaseLogo from '../assets/coinnexus-logo.svg';
 import individualPromoImg from '../assets/individual-promo.png';
 import './Navbar.css';
 
@@ -19,7 +19,7 @@ const navDropdowns = {
                 items: [
                     { icon: '◎', name: 'Buy and sell', desc: 'Buy, sell, and use crypto', path: '/' },
                     { icon: '■', name: 'Base App', desc: 'Post, earn, trade, and chat, all in one place', path: '/' },
-                    { icon: '◈', name: 'Coinbase One', desc: 'Get zero trading fees and more', path: '/' },
+                    { icon: '◈', name: 'Nexuscoin One', desc: 'Get zero trading fees and more', path: '/' },
                     { icon: '◉', name: 'Private Client', desc: 'For trusts, family offices, UHNWIs', path: '/' },
                     { icon: '⌁', name: 'Onchain', desc: 'Dive into the world of onchain apps', path: '/' },
                     { icon: '◉', name: 'Learn', desc: 'Crypto tips and guides', path: '/' },
@@ -29,14 +29,14 @@ const navDropdowns = {
                 items: [
                     { icon: '⊞', name: 'Advanced', desc: 'Professional-grade trading tools', path: '/' },
                     { icon: '%', name: 'Earn', desc: 'Stake your crypto and earn rewards', path: '/' },
-                    { icon: '⊛', name: 'Coinbase Wealth', desc: 'Institutional-grade services for UHNW', path: '/' },
+                    { icon: '⊛', name: 'Nexuscoin Wealth', desc: 'Institutional-grade services for UHNW', path: '/' },
                     { icon: '▣', name: 'Credit Card', desc: 'Earn up to 4% bitcoin back', path: '/' },
                     { icon: '▤', name: 'Debit Card', desc: 'Spend crypto, get crypto back', path: '/' },
                 ],
             },
         ],
         promo: {
-            title: "System Update 2025\nThe next chapter of Coinbase.",
+            title: "System Update 2025\nThe next chapter of Nexuscoin.",
             cta: 'Learn more',
             image: individualPromoImg,
         },
@@ -92,12 +92,12 @@ const navDropdowns = {
     Developers: {
         columns: [
             {
-                title: 'Coinbase Developer Platform',
+                title: 'Nexuscoin Developer Platform',
                 items: [
                     { icon: '◎', name: 'Payments', desc: 'Fast and global stablecoin payments with a single integration', path: '/' },
                     { icon: '⌁', name: 'Trading', desc: 'Launch crypto trading and custody for your users', path: '/' },
                     { icon: '⌂', name: 'Wallets', desc: 'Deploy customizable and scalable wallets for your business', path: '/' },
-                    { icon: '⊛', name: 'Stablecoins', desc: 'Access USDC and Coinbase Custom Stablecoins', path: '/' },
+                    { icon: '⊛', name: 'Stablecoins', desc: 'Access USDC and Nexuscoin Custom Stablecoins', path: '/' },
                 ],
             },
             {
@@ -110,7 +110,7 @@ const navDropdowns = {
             },
         ],
         promo: {
-            title: "World class crypto infrastructure. Discover Coinbase's complete crypto-as-a-service platform.",
+            title: "World class crypto infrastructure. Discover Nexuscoin's complete crypto-as-a-service platform.",
             cta: 'Learn more',
             image: null, // Swap with developersPromoImg
         },
@@ -121,7 +121,7 @@ const navDropdowns = {
                 items: [
                     { icon: 'ⓘ', name: 'About', desc: 'Powering the crypto economy', path: '/' },
                     { icon: '⊡', name: 'Affiliates', desc: 'Help introduce the world to crypto', path: '/' },
-                    { icon: '▤', name: 'Blog', desc: 'Read the latest from Coinbase', path: '/' },
+                    { icon: '▤', name: 'Blog', desc: 'Read the latest from Nexuscoin', path: '/' },
                 ],
             },
             {
@@ -133,7 +133,7 @@ const navDropdowns = {
             },
         ],
         promo: {
-            title: "Learn all about Coinbase:\nWe're building the open financial system.",
+            title: "Learn all about Nexuscoin:\nWe're building the open financial system.",
             cta: 'Create your account',
             image: null, // Swap with companyPromoImg
         },
@@ -144,7 +144,7 @@ const dropdownKeys = ['Individuals', 'Businesses', 'Institutions', 'Developers',
 
 export default function Navbar() {
     const [openMenu, setOpenMenu] = useState(null);
-    const [isAuthenticated, setIsAuthenticated] = useState(tokenAPI.isAuthenticated());
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
     const navigate = useNavigate();
     const timeoutRef = useRef(null);
 
@@ -153,6 +153,23 @@ export default function Navbar() {
         const handleKey = (e) => { if (e.key === 'Escape') setOpenMenu(null); };
         window.addEventListener('keydown', handleKey);
         return () => window.removeEventListener('keydown', handleKey);
+    }, []);
+
+    // Determine auth state from server-side cookie session.
+    useEffect(() => {
+        let isMounted = true;
+        const checkAuth = async () => {
+            try {
+                await authAPI.getProfile();
+                if (isMounted) setIsAuthenticated(true);
+            } catch {
+                if (isMounted) setIsAuthenticated(false);
+            }
+        };
+        checkAuth();
+        return () => {
+            isMounted = false;
+        };
     }, []);
 
     const handleEnter = (key) => {
@@ -167,7 +184,6 @@ export default function Navbar() {
     const handleLogout = async () => {
         try {
             await authAPI.logout();
-            tokenAPI.removeToken();
             setIsAuthenticated(false);
             navigate('/signin');
         } catch (err) {

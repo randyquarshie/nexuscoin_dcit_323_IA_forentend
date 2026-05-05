@@ -14,8 +14,7 @@ const DisclaimerBanner = () => {
       position: 'relative',
       zIndex: 10001
     }}>
-      ⚠️ <strong>Student Project:</strong> This is a demo application created for educational purposes. 
-      It is <strong>not</strong> affiliated with, endorsed by, or associated with Coinbase in any way.
+      ⚠️ <strong>Student Project:</strong> This is a demo cryptocurrency platform created for educational purposes.
     </div>
   );
 };

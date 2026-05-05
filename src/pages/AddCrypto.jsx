@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { cryptoAPI, tokenAPI } from '../api';
+import { cryptoAPI } from '../api';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './Home.css'; // Reuse home styles
@@ -23,12 +23,6 @@ function AddCrypto() {
         setLoading(true);
 
         try {
-            // Check if user is authenticated (usually admin only, but we'll allow all for now)
-            if (!tokenAPI.isAuthenticated()) {
-                navigate('/signin');
-                return;
-            }
-
             if (!name || !symbol || !price || !image) {
                 setError('Please fill in all required fields');
                 setLoading(false);
@@ -51,6 +45,10 @@ function AddCrypto() {
                 }, 2000);
             }
         } catch (err) {
+            if (err.message.includes('Unauthorized') || err.message.includes('token')) {
+                navigate('/signin');
+                return;
+            }
             setError(err.message || 'Failed to add cryptocurrency. Please try again.');
         } finally {
             setLoading(false);

@@ -1,18 +1,27 @@
 import { useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import { tokenAPI } from '../api';
+import { authAPI } from '../api';
 import './Home.css';
 
 function Home() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    if (tokenAPI.isAuthenticated()) {
-      navigate('/profile');
-    }
+    let isMounted = true;
+    const checkAuth = async () => {
+      try {
+        await authAPI.getProfile();
+        if (isMounted) navigate('/profile');
+      } catch {
+        // User is not authenticated; remain on home page.
+      }
+    };
+    checkAuth();
+    return () => {
+      isMounted = false;
+    };
   }, [navigate]);
 
   return (

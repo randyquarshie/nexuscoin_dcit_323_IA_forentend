@@ -1,5 +1,5 @@
 import React from 'react';
-import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
+import coinbaseLogo from '../assets/coinnexus-logo.svg';
 
 const Footer = () => {
   return (

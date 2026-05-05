@@ -1,5 +1,6 @@
 const User = require("./User");
 const jwt = require("jsonwebtoken");
+const bcrypt = require("bcryptjs");
 
 const generateToken = (userId) => {
   return jwt.sign({ userId }, process.env.JWT_SECRET || "nexuscoin_secret_key_2024", {
@@ -21,7 +22,7 @@ exports.register = async (req, res) => {
     }
 
     // Check if user already exists
-    const existingUser = await User.findOne({ email });
+    const existingUser = await User.findOne({ email: email.toLowerCase() });
     if (existingUser) {
       return res.status(409).json({
         success: false,
@@ -30,8 +31,11 @@ exports.register = async (req, res) => {
     }
 
     // Create new user
-    const user = new User({ name, email, password });
-    await user.save();
+    const user = await User.create({
+      name,
+      email: email.toLowerCase(),
+      password,
+    });
 
     // Generate token
     const token = generateToken(user._id);
@@ -55,6 +59,13 @@ exports.register = async (req, res) => {
       },
     });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "User with this email already exists",
+      });
+    }
+
     res.status(500).json({
       success: false,
       message: "Registration failed",
@@ -76,8 +87,8 @@ exports.login = async (req, res) => {
       });
     }
 
-    // Find user and include password field
-    const user = await User.findOne({ email }).select("+password");
+    // Find user with password
+    const user = await User.findOne({ email: email.toLowerCase() }).select("+password");
     if (!user) {
       return res.status(401).json({
         success: false,
@@ -86,7 +97,7 @@ exports.login = async (req, res) => {
     }
 
     // Compare passwords
-    const isPasswordMatch = await user.comparePassword(password);
+    const isPasswordMatch = await bcrypt.compare(password, user.password);
     if (!isPasswordMatch) {
       return res.status(401).json({
         success: false,
@@ -127,7 +138,7 @@ exports.login = async (req, res) => {
 // Get User Profile
 exports.getProfile = async (req, res) => {
   try {
-    const user = await User.findById(req.userId);
+    const user = await User.findById(req.userId).select("-password");
     if (!user) {
       return res.status(404).json({
         success: false,
@@ -160,7 +171,10 @@ exports.logout = (req, res) => {
   res.json({
     success: true,
     message: "Logged out successfully",
-  });// @desc    Deposit funds (Demo Only)
+  });
+};
+
+// @desc    Deposit funds (Demo Only)
 // @route   POST /api/auth/deposit
 // @access  Private
 exports.deposit = async (req, res) => {
@@ -170,14 +184,18 @@ exports.deposit = async (req, res) => {
       return res.status(400).json({ success: false, message: "Please provide a valid amount" });
     }
 
-    const user = await User.findById(req.user.id);
-    user.balance += Number(amount);
+    const user = await User.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
+    const newBalance = user.balance + Number(amount);
+    user.balance = newBalance;
     await user.save();
 
     res.status(200).json({ 
       success: true, 
       message: `Successfully deposited $${amount}`,
-      balance: user.balance 
+      balance: newBalance 
     });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
@@ -194,21 +212,24 @@ exports.withdraw = async (req, res) => {
       return res.status(400).json({ success: false, message: "Please provide a valid amount" });
     }
 
-    const user = await User.findById(req.user.id);
+    const user = await User.findById(req.userId);
+    if (!user) {
+      return res.status(404).json({ success: false, message: "User not found" });
+    }
     if (user.balance < amount) {
       return res.status(400).json({ success: false, message: "Insufficient funds" });
     }
 
-    user.balance -= Number(amount);
+    const newBalance = user.balance - Number(amount);
+    user.balance = newBalance;
     await user.save();
 
     res.status(200).json({ 
       success: true, 
       message: `Successfully withdrew $${amount}`,
-      balance: user.balance 
+      balance: newBalance 
     });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
-};
 };

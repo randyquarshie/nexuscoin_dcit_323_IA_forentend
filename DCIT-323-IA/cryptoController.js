@@ -21,10 +21,7 @@ exports.getAllCryptos = async (req, res) => {
 // Get top gainers (sorted by change24h descending)
 exports.getTopGainers = async (req, res) => {
   try {
-    const gainers = await Crypto.find()
-      .sort({ change24h: -1 })
-      .limit(10);
-    
+    const gainers = await Crypto.find().sort({ change24h: -1 }).limit(10);
     res.json({
       success: true,
       count: gainers.length,
@@ -42,10 +39,7 @@ exports.getTopGainers = async (req, res) => {
 // Get new listings (most recently added)
 exports.getNewListings = async (req, res) => {
   try {
-    const newListings = await Crypto.find()
-      .sort({ createdAt: -1 })
-      .limit(10);
-    
+    const newListings = await Crypto.find().sort({ createdAt: -1 }).limit(10);
     res.json({
       success: true,
       count: newListings.length,
@@ -74,27 +68,22 @@ exports.addCrypto = async (req, res) => {
     }
 
     // Check if crypto already exists
-    const existingCrypto = await Crypto.findOne({ 
-      $or: [{ symbol: symbol.toUpperCase() }, { name }]
-    });
-    
+    const existingCrypto = await Crypto.findOne({ symbol: symbol.toUpperCase() });
     if (existingCrypto) {
       return res.status(409).json({
         success: false,
-        message: "Cryptocurrency with this name or symbol already exists",
+        message: "Cryptocurrency with this symbol already exists",
       });
     }
 
     // Create new crypto
-    const crypto = new Crypto({
+    const crypto = await Crypto.create({
       name,
       symbol: symbol.toUpperCase(),
       price: parseFloat(price),
       image,
-      change24h: change24h || 0,
+      change24h: change24h !== undefined && change24h !== "" ? Number(change24h) : 0,
     });
-
-    await crypto.save();
 
     res.status(201).json({
       success: true,
@@ -102,6 +91,13 @@ exports.addCrypto = async (req, res) => {
       data: crypto,
     });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({
+        success: false,
+        message: "Cryptocurrency with this name or symbol already exists",
+      });
+    }
+
     res.status(500).json({
       success: false,
       message: "Failed to add cryptocurrency",
@@ -135,23 +131,23 @@ exports.getCryptoById = async (req, res) => {
   }
 };
 
-// Update cryptocurrency (optional but useful)
+// Update cryptocurrency
 exports.updateCrypto = async (req, res) => {
   try {
     const { name, symbol, price, image, change24h } = req.body;
     
-    const crypto = await Crypto.findByIdAndUpdate(
-      req.params.id,
-      {
-        name,
-        symbol: symbol ? symbol.toUpperCase() : undefined,
-        price: price !== undefined ? parseFloat(price) : undefined,
-        image,
-        change24h: change24h !== undefined ? change24h : undefined,
-      },
-      { new: true, runValidators: true }
-    );
+    const updates = {};
+    if (name) updates.name = name;
+    if (symbol) updates.symbol = symbol.toUpperCase();
+    if (price !== undefined) updates.price = parseFloat(price);
+    if (image) updates.image = image;
+    if (change24h !== undefined) updates.change24h = change24h;
 
+    const crypto = await Crypto.findByIdAndUpdate(req.params.id, updates, {
+      new: true,
+      runValidators: true,
+    });
+    
     if (!crypto) {
       return res.status(404).json({
         success: false,
@@ -173,11 +169,11 @@ exports.updateCrypto = async (req, res) => {
   }
 };
 
-// Delete cryptocurrency (optional)
+// Delete cryptocurrency
 exports.deleteCrypto = async (req, res) => {
   try {
     const crypto = await Crypto.findByIdAndDelete(req.params.id);
-
+    
     if (!crypto) {
       return res.status(404).json({
         success: false,

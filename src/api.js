@@ -82,14 +82,3 @@ export const cryptoAPI = {
       method: "DELETE",
     }),
 };
-
-// Token management
-export const tokenAPI = {
-  getToken: () => localStorage.getItem("nexuscoin_token"),
-
-  setToken: (token) => localStorage.setItem("nexuscoin_token", token),
-
-  removeToken: () => localStorage.removeItem("nexuscoin_token"),
-
-  isAuthenticated: () => !!localStorage.getItem("nexuscoin_token"),
-};

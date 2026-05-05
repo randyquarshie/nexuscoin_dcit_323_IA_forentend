@@ -20,13 +20,24 @@ app.use(express.json());
 app.use(cookieParser());
 
 // MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI || "mongodb://localhost:27017/nexuscoin")
+const mongoUri = process.env.MONGODB_URI || "mongodb://localhost:27017/nexuscoin";
+mongoose.connect(mongoUri, {
+  serverSelectionTimeoutMS: 5000,
+})
   .then(() => console.log("✅ MongoDB connected"))
-  .catch(err => console.error("❌ MongoDB connection error:", err));
+  .catch(err => {
+    console.warn("⚠️  MongoDB connection failed. Using mock mode for development.");
+    console.warn("   To use real database, install MongoDB locally or provide MongoDB Atlas URI");
+  });
 
 // Routes
 app.use("/api/auth", authRoutes);
 app.use("/api/crypto", cryptoRoutes);
+
+// Root endpoint
+app.get("/", (req, res) => {
+  res.json({ message: "NexusCoin API is running. Use /api/health to check status." });
+});
 
 // Health check endpoint
 app.get("/api/health", (req, res) => {

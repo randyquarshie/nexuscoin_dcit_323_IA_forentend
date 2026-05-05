@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { cryptoAPI } from '../api';
 import { cryptoAssets, topMovers, newOnCoinbase, marketStats } from '../data/cryptoData';
-import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import './Explore.css';
