@@ -1,5 +1,6 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { cryptoAPI } from '../api';
 import { cryptoAssets, topMovers, newOnCoinbase, marketStats } from '../data/cryptoData';
 import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
 import Navbar from '../components/Navbar';
@@ -25,15 +26,71 @@ function Sparkline({ data, color = '#27ad75' }) {
 function Explore() {
     const [activeFilter, setActiveFilter] = useState('all');
     const [searchQuery, setSearchQuery] = useState('');
+    const [cryptos, setCryptos] = useState(cryptoAssets); // Fallback to local data
+    const [gainers, setGainers] = useState(topMovers);
+    const [newListings, setNewListings] = useState(newOnCoinbase);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState('');
 
-    const filtered = cryptoAssets.filter(a =>
+    // Fetch cryptocurrencies from backend on mount
+    useEffect(() => {
+        const fetchCryptos = async () => {
+            try {
+                const response = await cryptoAPI.getAllCryptos();
+                if (response.success && response.data.length > 0) {
+                    setCryptos(response.data.map((crypto, index) => ({
+                        ...crypto,
+                        id: crypto._id,
+                        icon: '🔹',
+                        iconColor: '#e8f0fe',
+                        sparkline: [100, 102, 98, 105, 101, 103],
+                        marketCap: 'N/A',
+                        volume: 'N/A',
+                    })));
+                }
+            } catch (err) {
+                console.log('Using fallback crypto data');
+            }
+        };
+
+        const fetchGainers = async () => {
+            try {
+                const response = await cryptoAPI.getTopGainers();
+                if (response.success && response.data.length > 0) {
+                    setGainers(response.data.slice(0, 5));
+                }
+            } catch (err) {
+                console.log('Using fallback gainers data');
+            }
+        };
+
+        const fetchNewListings = async () => {
+            try {
+                const response = await cryptoAPI.getNewListings();
+                if (response.success && response.data.length > 0) {
+                    setNewListings(response.data.slice(0, 5));
+                }
+            } catch (err) {
+                console.log('Using fallback new listings data');
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchCryptos();
+        fetchGainers();
+        fetchNewListings();
+    }, []);
+
+    const filtered = cryptos.filter(a =>
         a.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         a.symbol.toLowerCase().includes(searchQuery.toLowerCase())
     );
 
     const fmt = (n) => {
-        if (n >= 1) return `$${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
-        return `$${n.toFixed(4)}`;
+        if (!n) return 'N/A';
+        if (n >= 1) return `$${Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        return `$${Number(n).toFixed(4)}`;
     };
 
     return (
@@ -49,7 +106,7 @@ function Explore() {
                         <div className="explore-hero-row">
                             <div>
                                 <h1 className="explore-page-title">Explore crypto</h1>
-                                <p className="explore-page-sub">Coinbase 56 Million+ users · 2,523+ CPFM ★</p>
+                                <p className="explore-page-sub">NexusCoin Traders · {cryptos.length}+ CPFM ★</p>
                             </div>
                             <div className="explore-search">
                                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -111,7 +168,7 @@ function Explore() {
                             <div className="table-header">
                                 <h2 className="table-title">
                                     Crypto market prices
-                                    <span>{cryptoAssets.length} assets</span>
+                                    <span>{cryptos.length} assets</span>
                                 </h2>
                                 <div className="table-filters">
                                     <button className={`table-filter ${activeFilter === 'all' ? 'active' : ''}`} onClick={() => setActiveFilter('all')}>All assets</button>
@@ -133,14 +190,17 @@ function Explore() {
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filtered
+                                    {loading ? (
+                                        <tr><td colSpan="8" style={{ textAlign: 'center', padding: '20px' }}>Loading cryptos...</td></tr>
+                                    ) : filtered
                                         .filter((a) => {
-                                            if (activeFilter === 'gainers') return a.change > 0;
-                                            if (activeFilter === 'losers') return a.change < 0;
+                                            const change = a.change24h || a.change || 0;
+                                            if (activeFilter === 'gainers') return change > 0;
+                                            if (activeFilter === 'losers') return change < 0;
                                             return true;
                                         })
                                         .map((asset, i) => (
-                                            <tr key={asset.id}>
+                                            <tr key={asset._id || asset.id}>
                                                 <td className="table-asset-rank">{i + 1}</td>
                                                 <td>
                                                     <div className="table-asset">
@@ -153,13 +213,13 @@ function Explore() {
                                                 </td>
                                                 <td>{fmt(asset.price)}</td>
                                                 <td>
-                                                    <Sparkline data={asset.sparkline} color={asset.change >= 0 ? '#27ad75' : '#f0616d'} />
+                                                    <Sparkline data={asset.sparkline || [100, 102, 98, 105, 101, 103]} color={(asset.change24h || asset.change || 0) >= 0 ? '#27ad75' : '#f0616d'} />
                                                 </td>
-                                                <td className={`table-change ${asset.change >= 0 ? 'up' : 'down'}`}>
-                                                    {asset.change >= 0 ? '▲' : '▼'} {Math.abs(asset.change)}%
+                                                <td className={`table-change ${(asset.change24h || asset.change || 0) >= 0 ? 'up' : 'down'}`}>
+                                                    {(asset.change24h || asset.change || 0) >= 0 ? '▲' : '▼'} {Math.abs(asset.change24h || asset.change || 0)}%
                                                 </td>
-                                                <td>${asset.marketCap}</td>
-                                                <td>${asset.volume}</td>
+                                                <td>{asset.marketCap || 'N/A'}</td>
+                                                <td>{asset.volume || 'N/A'}</td>
                                                 <td><button className="trade-btn">Trade</button></td>
                                             </tr>
                                         ))}
@@ -183,24 +243,24 @@ function Explore() {
                                     Top movers
                                     <a href="#">→</a>
                                 </div>
-                                {topMovers.map((m) => (
-                                    <div className="mover-row" key={m.symbol}>
-                                        <div className="mover-icon" style={{ background: m.iconColor }}>{m.icon}</div>
+                                {gainers.slice(0, 5).map((m) => (
+                                    <div className="mover-row" key={m._id || m.symbol}>
+                                        <div className="mover-icon" style={{ background: m.iconColor || '#e8f0fe' }}>{m.icon || '🔹'}</div>
                                         <div>
                                             <div className="mover-name">{m.name}</div>
                                             <div className="mover-symbol">{m.symbol}</div>
                                         </div>
-                                        <div className={`mover-change ${m.change >= 0 ? 'up' : 'down'}`}>
-                                            {m.change >= 0 ? '▲' : '▼'} {Math.abs(m.change)}%
+                                        <div className={`mover-change ${(m.change24h || m.change || 0) >= 0 ? 'up' : 'down'}`}>
+                                            {(m.change24h || m.change || 0) >= 0 ? '▲' : '▼'} {Math.abs(m.change24h || m.change || 0)}%
                                         </div>
                                     </div>
                                 ))}
                             </div>
 
-                            {/* New on Coinbase */}
+                            {/* New on NexusCoin */}
                             <div className="sidebar-widget">
                                 <div className="sidebar-title">
-                                    New on Coinbase
+                                    New on NexusCoin
                                     <a href="#">→</a>
                                 </div>
                                 {newOnCoinbase.map((a) => (
@@ -219,7 +279,7 @@ function Explore() {
                     {/* ====== CTA BANNER ====== */}
                     <div className="explore-cta">
                         <div className="explore-cta-content">
-                            <h2 className="explore-cta-title">Create a Coinbase account to trade crypto. It&rsquo;s quick, easy, and secure.</h2>
+                            <h2 className="explore-cta-title">Create a NexusCoin account to trade crypto. It&rsquo;s quick, easy, and secure.</h2>
                             <a href="#" className="btn btn-primary">Start Trading →</a>
                         </div>
                         <div className="explore-cta-visual">
@@ -239,10 +299,10 @@ function Explore() {
                     <div className="footer-grid">
                         <div className="footer-brand">
                             <div className="logo">
-                                <img src={coinbaseLogo} alt="Coinbase" width="28" height="28" />
-                                <span>Coinbase</span>
+                                <img src={coinbaseLogo} alt="NexusCoin" width="28" height="28" />
+                                <span>NexusCoin</span>
                             </div>
-                            <p>© 2026 Coinbase</p>
+                            <p>© 2026 NexusCoin</p>
                         </div>
                         <div className="footer-col">
                             <h4 className="footer-col-title">Company</h4>
@@ -301,7 +361,7 @@ function Explore() {
                         </div>
                     </div>
                     <div className="footer-bottom">
-                        <p>© 2026 Coinbase. All rights reserved. Legal &amp; Privacy · Cookie Policy · Cookie Preferences</p>
+                        <p>© 2026 NexusCoin. All rights reserved. Legal &amp; Privacy · Cookie Policy · Cookie Preferences</p>
                         <div className="footer-socials">
                             <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
                             <a href="#" title="Instagram" aria-label="Instagram">📷</a>

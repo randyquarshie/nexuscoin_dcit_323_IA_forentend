@@ -58,7 +58,7 @@ export const topMovers = [
   { name: 'Bitcoin', symbol: 'BTC', icon: '₿', iconColor: '#F7931A', change: 7.56 },
 ];
 
-export const newOnCoinbase = [
+export const newOnCoinbase = [ // UI label replaced elsewhere to NexusCoin
   { name: 'SuperRare', symbol: 'RARE', icon: 'S', iconColor: '#000' },
   { name: 'Jupiter', symbol: 'JUP', icon: 'J', iconColor: '#6BBF6B' },
   { name: 'Aptos', symbol: 'APT', icon: 'A', iconColor: '#00D4AA' },

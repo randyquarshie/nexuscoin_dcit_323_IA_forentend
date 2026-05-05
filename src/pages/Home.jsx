@@ -16,7 +16,7 @@ function Home() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-image">
-                <img src="https://images.ctfassets.net/o10es7wu5gm1/4lbSrfvF333XkPz7WycixQ/afbeefb68eab9405594b2e9bfbb9a152/Hero__4_.png" alt="Coinbase App - Crypto Portfolio" loading="eager" />
+                <img src="https://images.ctfassets.net/o10es7wu5gm1/4lbSrfvF333XkPz7WycixQ/afbeefb68eab9405594b2e9bfbb9a152/Hero__4_.png" alt="NexusCoin App - Crypto Portfolio" loading="eager" />
               </div>
               <div>
                 <h1 className="hero-title">The future of<br />finance is here.</h1>
@@ -45,7 +45,7 @@ function Home() {
                 <div className="crypto-tabs">
                   <button className="crypto-tab active">Tradable</button>
                   <button className="crypto-tab">Top gainers</button>
-                  <button className="crypto-tab">New on Coinbase</button>
+                  <button className="crypto-tab">New on NexusCoin</button>
                 </div>
                 <div className="crypto-list">
                   <div className="crypto-row">
@@ -121,7 +121,7 @@ function Home() {
               <div>
                 <div className="feature-label">Advanced Trade</div>
                 <h2 className="feature-title">Powerful tools designed for the advanced trader.</h2>
-                <p className="feature-sub">Access advanced charting, real-time order books, and an intuitive interface on Coinbase Advanced.</p>
+                <p className="feature-sub">Access advanced charting, real-time order books, and an intuitive interface on NexusCoin Advanced.</p>
                 <a href="#" className="btn btn-dark">Learn more</a>
               </div>
               <div className="chart-mock">
@@ -165,7 +165,7 @@ function Home() {
           </div>
         </section>
 
-        {/* ====== COINBASE WALLET ====== */}
+        {/* ====== NEXUSCOIN WALLET ====== */}
         <section className="feature-section alt-bg" id="wallet">
           <div className="container">
             <div className="feature-grid">
@@ -190,7 +190,7 @@ function Home() {
                 </div>
               </div>
               <div>
-                <div className="feature-label">Coinbase Wallet</div>
+                <div className="feature-label">NexusCoin Wallet</div>
                 <h2 className="feature-title">Zero-trust, five-star reviews.</h2>
                 <p className="feature-sub">The self-custody wallet with multi-chain support. Your keys, your crypto, your control.</p>
                 <a href="#" className="btn btn-dark">Learn more</a>
@@ -204,7 +204,7 @@ function Home() {
           <div className="container">
             <div className="feature-grid reverse">
               <div>
-                <div className="feature-label">Coinbase Earn</div>
+                <div className="feature-label">NexusCoin Earn</div>
                 <h2 className="feature-title">Countless ways to earn crypto with the Base App.</h2>
                 <p className="feature-sub">Earn rewards, learn about new tokens, and start building your crypto portfolio — all for free.</p>
                 <a href="#" className="btn btn-dark">Start earning</a>
@@ -297,7 +297,7 @@ function Home() {
               <span className="coin-icon ci-ada">A</span>
             </div>
             <h2 className="take-control-title">Take control<br />of your money</h2>
-            <p className="take-control-sub">Coinbase makes it simple and safe to buy, sell, and hold cryptocurrency. Sign up today and start building your portfolio.</p>
+            <p className="take-control-sub">NexusCoin makes it simple and safe to buy, sell, and hold cryptocurrency. Sign up today and start building your portfolio.</p>
             <a href="#" className="btn btn-primary">Sign up</a>
           </div>
         </section>
@@ -309,10 +309,10 @@ function Home() {
           <div className="footer-grid">
             <div className="footer-brand">
               <div className="logo">
-                <img src={coinbaseLogo} alt="Coinbase" width="28" height="28" />
-                <span>Coinbase</span>
+                <img src={coinbaseLogo} alt="NexusCoin" width="28" height="28" />
+                <span>NexusCoin</span>
               </div>
-              <p>© 2026 Coinbase</p>
+              <p>© 2026 NexusCoin</p>
             </div>
             <div className="footer-col">
               <h4 className="footer-col-title">Company</h4>
@@ -371,7 +371,7 @@ function Home() {
             </div>
           </div>
           <div className="footer-bottom">
-            <p>© 2026 Coinbase. All rights reserved. Legal &amp; Privacy · Cookie Policy · Cookie Preferences</p>
+            <p>© 2026 NexusCoin. All rights reserved. Legal &amp; Privacy · Cookie Policy · Cookie Preferences</p>
             <div className="footer-socials">
               <a href="#" title="Twitter" aria-label="Twitter">𝕏</a>
               <a href="#" title="Instagram" aria-label="Instagram">📷</a>

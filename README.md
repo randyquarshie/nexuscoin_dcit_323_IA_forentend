@@ -1,48 +1,120 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/fcRde9Vj)
-# Coinbase Clone - React & Tailwind CSS Assignment
+# NexusCoin - Coinbase Clone with Full-Stack Integration
 
 ## 📋 Overview
 
-In this assignment, you will build a full clone of the [Coinbase](https://www.coinbase.com/) website using **React.js** and **Tailwind CSS**. This project will help you practice component-based architecture, client-side routing, responsive design, and modern CSS utilities.
+This is a complete cryptocurrency platform built with **React.js**, **Tailwind CSS** frontend and **Node.js/Express + MongoDB** backend. The application includes user authentication, cryptocurrency data management, and a fully functional trading platform interface.
 
 ---
 
 ## 🚀 Getting Started
 
-After accepting this assignment, follow these steps:
+### Frontend Setup
 
-### 1. Clone Your Repository
-
+1. **Clone Your Repository**
 ```bash
 git clone <your-repository-url>
+cd coinbase-clone-quarshierandy
 ```
 
-### 2. Install Dependencies
-
+2. **Install Dependencies**
 ```bash
 npm install
 ```
 
-### 3. Start the Development Server
+3. **Create environment file**
+```bash
+cp .env.local.example .env.local
+```
 
+4. **Update API URL in .env.local**
+```env
+VITE_API_URL=http://localhost:5000/api
+```
+
+5. **Start the Development Server**
 ```bash
 npm run dev
 ```
 
-The app will be available at `http://localhost:5173`
+The frontend will be available at `http://localhost:5173`
+
+### Backend Setup
+
+1. **Navigate to backend directory**
+```bash
+cd DCIT-323-IA
+```
+
+2. **Install Dependencies**
+```bash
+npm install
+```
+
+3. **Create environment file**
+```bash
+cp .env.example .env
+```
+
+4. **Configure MongoDB connection**
+```env
+MONGODB_URI=mongodb://localhost:27017/nexuscoin
+JWT_SECRET=your_secret_key_here
+FRONTEND_URL=http://localhost:5173
+```
+
+5. **Start the Backend Server**
+```bash
+npm run dev
+```
+
+The backend API will be available at `http://localhost:5000`
+
+---
+
+## ✨ Features
+
+### Frontend Features
+- ✅ User Registration & Login
+- ✅ Protected User Dashboard/Profile
+- ✅ Browse All Cryptocurrencies
+- ✅ View Top Gainers
+- ✅ View New Listings
+- ✅ Search Functionality
+- ✅ Responsive Design (Mobile, Tablet, Desktop)
+- ✅ Modern UI with Tailwind CSS
+
+### Backend Features
+- ✅ JWT Authentication System
+- ✅ Secure Password Hashing (bcryptjs)
+- ✅ MongoDB Integration
+- ✅ RESTful API Endpoints
+- ✅ Error Handling & Validation
+- ✅ CORS Support
 
 ---
 
 ### Technical Requirements
 
+#### Frontend
 - [ ] Use **React Router** for client-side navigation
 - [ ] Use **functional components** with React hooks
 - [ ] Create **reusable components** (Button, Card, CryptoRow, etc.)
-- [ ] Use **Tailwind CSS** for all styling (no external CSS frameworks)
+- [ ] Use **Tailwind CSS** for all styling
 - [ ] Implement **responsive design** (mobile, tablet, desktop)
-- [ ] Use **React state management** (useState, useContext, or similar)
+- [ ] Use **React state management** (useState, useContext)
 - [ ] Follow **proper file structure** and naming conventions
 - [ ] Write **clean, readable code** with appropriate comments
+
+#### Backend
+- [ ] Use **Node.js** with **Express.js**
+- [ ] Use **MongoDB** with **Mongoose**
+- [ ] Implement **JWT authentication**
+- [ ] Create **proper data models** (User, Crypto)
+- [ ] Implement **RESTful API routes**
+- [ ] Use **middleware** for authentication & validation
+- [ ] Handle **errors appropriately**
+- [ ] Implement **CORS** for security
 
 ---
 

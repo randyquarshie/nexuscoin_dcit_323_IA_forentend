@@ -1,15 +1,53 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { authAPI, tokenAPI } from '../api';
 import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
 import './Auth.css';
 
 function SignUp() {
+    const [name, setName] = useState('');
     const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
+    const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Mock — no real auth
-        alert(`Sign up attempted with: ${email}`);
+        setError('');
+        setSuccessMessage('');
+        setLoading(true);
+
+        try {
+            if (!name.trim() || !email.trim() || !password.trim()) {
+                setError('Please fill in all fields');
+                setLoading(false);
+                return;
+            }
+
+            if (password.length < 6) {
+                setError('Password must be at least 6 characters');
+                setLoading(false);
+                return;
+            }
+
+            const response = await authAPI.register(name, email, password);
+            
+            if (response.success) {
+                // Save token
+                tokenAPI.setToken(response.token);
+                setSuccessMessage('Registration successful! Redirecting to home...');
+                
+                setTimeout(() => {
+                    navigate('/');
+                }, 1500);
+            }
+        } catch (err) {
+            setError(err.message || 'Registration failed. Please try again.');
+        } finally {
+            setLoading(false);
+        }
     };
 
     return (
@@ -27,8 +65,50 @@ function SignUp() {
                 <form className="auth-card" onSubmit={handleSubmit}>
                     {/* Title */}
                     <div>
-                        <h1 className="auth-title">Create your account</h1>
-                        <p className="auth-subtitle">Access all that Coinbase has to offer with a single account.</p>
+                        <h1 className="auth-title">Create your NexusCoin account</h1>
+                        <p className="auth-subtitle">Join the future of crypto trading with a single account.</p>
+                    </div>
+
+                    {/* Error message */}
+                    {error && (
+                        <div style={{
+                            padding: '10px',
+                            marginBottom: '15px',
+                            backgroundColor: '#fee',
+                            color: '#c33',
+                            borderRadius: '4px',
+                            fontSize: '14px'
+                        }}>
+                            {error}
+                        </div>
+                    )}
+
+                    {/* Success message */}
+                    {successMessage && (
+                        <div style={{
+                            padding: '10px',
+                            marginBottom: '15px',
+                            backgroundColor: '#efe',
+                            color: '#3c3',
+                            borderRadius: '4px',
+                            fontSize: '14px'
+                        }}>
+                            {successMessage}
+                        </div>
+                    )}
+
+                    {/* Name field */}
+                    <div className="auth-field">
+                        <label className="auth-label" htmlFor="signup-name">Full Name</label>
+                        <input
+                            className="auth-input"
+                            id="signup-name"
+                            type="text"
+                            placeholder="Your full name"
+                            value={name}
+                            onChange={(e) => setName(e.target.value)}
+                            disabled={loading}
+                        />
                     </div>
 
                     {/* Email field */}
@@ -42,6 +122,22 @@ function SignUp() {
                             autoComplete="username"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
+                            disabled={loading}
+                        />
+                    </div>
+
+                    {/* Password field */}
+                    <div className="auth-field">
+                        <label className="auth-label" htmlFor="signup-password">Password</label>
+                        <input
+                            className="auth-input"
+                            id="signup-password"
+                            type="password"
+                            placeholder="At least 6 characters"
+                            autoComplete="new-password"
+                            value={password}
+                            onChange={(e) => setPassword(e.target.value)}
+                            disabled={loading}
                         />
                     </div>
 
@@ -49,9 +145,9 @@ function SignUp() {
                     <button
                         className="auth-btn-primary"
                         type="submit"
-                        disabled={!email.trim()}
+                        disabled={!name.trim() || !email.trim() || !password.trim() || loading}
                     >
-                        Continue
+                        {loading ? 'Creating Account...' : 'Create Account'}
                     </button>
 
                     {/* Divider */}

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { tokenAPI, authAPI } from '../api';
 import coinbaseLogo from '../assets/coinbase-logo-renamed.svg';
 import individualPromoImg from '../assets/individual-promo.png';
 import './Navbar.css';
@@ -143,6 +144,8 @@ const dropdownKeys = ['Individuals', 'Businesses', 'Institutions', 'Developers',
 
 export default function Navbar() {
     const [openMenu, setOpenMenu] = useState(null);
+    const [isAuthenticated, setIsAuthenticated] = useState(tokenAPI.isAuthenticated());
+    const navigate = useNavigate();
     const timeoutRef = useRef(null);
 
     /* Close on Escape */
@@ -161,12 +164,23 @@ export default function Navbar() {
         timeoutRef.current = setTimeout(() => setOpenMenu(null), 150);
     };
 
+    const handleLogout = async () => {
+        try {
+            await authAPI.logout();
+            tokenAPI.removeToken();
+            setIsAuthenticated(false);
+            navigate('/signin');
+        } catch (err) {
+            console.error('Logout failed:', err);
+        }
+    };
+
     return (
         <header className="header" id="header">
             <div className="container header-inner">
                 <div className="header-left">
-                    <Link to="/" className="logo" title="Coinbase Home">
-                        <img src={coinbaseLogo} alt="Coinbase" width="28" height="28" />
+                    <Link to="/" className="logo" title="NexusCoin Home">
+                        <img src={coinbaseLogo} alt="NexusCoin" width="28" height="28" />
                     </Link>
 
                     <nav className="nav-links">
@@ -237,8 +251,17 @@ export default function Navbar() {
                 </div>
 
                 <div className="header-right">
-                    <Link to="/signin" className="btn btn-outline">Sign in</Link>
-                    <Link to="/signup" className="btn btn-primary">Sign up</Link>
+                    {isAuthenticated ? (
+                        <>
+                            <Link to="/profile" className="btn btn-outline">My Profile</Link>
+                            <button onClick={handleLogout} className="btn btn-primary" style={{ cursor: 'pointer' }}>Logout</button>
+                        </>
+                    ) : (
+                        <>
+                            <Link to="/signin" className="btn btn-outline">Sign in</Link>
+                            <Link to="/signup" className="btn btn-primary">Sign up</Link>
+                        </>
+                    )}
                 </div>
             </div>
 
